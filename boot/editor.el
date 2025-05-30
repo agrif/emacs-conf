@@ -3,6 +3,7 @@
 ;; editorconfig.org
 (use-package editorconfig
   :diminish
+  :demand t
   :config
   (editorconfig-mode 1))
 
