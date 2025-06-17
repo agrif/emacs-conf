@@ -48,6 +48,8 @@
   (lsp-rust-analyzer-lens-enable nil)
   (lsp-rust-show-hover-context nil)
   (lsp-eldoc-enable-hover nil)
+  :hook
+  (python-mode . lsp-deferred)
   :config
   ;; https://www.reddit.com/r/rust/comments/w7cf7d/rustanalyzer_tip_open_docsrs_for_the_symbol_under/ihpowqd/
   (lsp-define-conditional-key
