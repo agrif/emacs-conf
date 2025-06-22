@@ -8,8 +8,8 @@
 (defun exec-path-from-shell-initialize-when-mac ()
   (when (memq window-system '(mac ns))
     (exec-path-from-shell-initialize)))
-(use-package exec-path-from-shell
-  :hook (after-init . exec-path-from-shell-initialize-when-mac))
+;(use-package exec-path-from-shell
+;  :hook (after-init . exec-path-from-shell-initialize-when-mac))
 
 (defun get-hostname ()
   (car (split-string (system-name) "[.]")))
