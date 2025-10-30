@@ -4,3 +4,6 @@
 [submodule "boot/extern/capnp-mode"]
 	path = boot/extern/capnp-mode
 	url = https://github.com/popham/capnp-mode.git
+[submodule "boot/extern/cook-mode"]
+	path = boot/extern/cook-mode
+	url = https://github.com/cooklang/cook-mode

@@ -32,6 +32,11 @@
   (add-to-list 'load-path "~/.emacs.d/boot/extern/capnp-mode")
   (require 'capnp-mode))
 
+;; not in the package repos!
+(eval-and-compile
+  (add-to-list 'load-path "~/.emacs.d/boot/extern/cook-mode")
+  (require 'cook-mode))
+
 (defun reformat-verilog-on-auto ()
   (verilog-indent-buffer))
 (defun undo-verilog-autos (&rest args)
