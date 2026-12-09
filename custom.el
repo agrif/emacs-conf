@@ -14,10 +14,21 @@
  '(make-backup-files nil)
  '(menu-bar-mode nil)
  '(package-selected-packages
-   '(svelte-mode cmake-mode rustic string-inflection bnf-mode verilog-mode platformio-mode intero haskell-mode racer cargo flycheck-rust rust-mode geiser paredit git-link magit gist fireplace proof-general wolfram-mode mingus pianobar powerline moe-theme lorem-ipsum flycheck autopair company-lsp lsp-ui lsp-mode company editorconfig jinja2-mode purescript-mode vala-mode toml-mode nginx-mode dockerfile-mode cython-mode yaml-mode io-mode glsl-mode markdown-mode exec-path-from-shell diminish auto-package-update use-package))
+   '(auto-package-update autopair bnf-mode cargo cmake-mode company
+                         company-lsp cython-mode diminish
+                         dockerfile-mode dts-mode editorconfig
+                         exec-path-from-shell fireplace flycheck
+                         flycheck-rust geiser gist git-link glsl-mode
+                         haskell-mode intero io-mode jinja2-mode
+                         kconfig-mode lorem-ipsum lsp-mode lsp-ui
+                         magit markdown-mode mingus moe-theme
+                         nginx-mode paredit pianobar platformio-mode
+                         powerline proof-general purescript-mode
+                         qml-mode racer rust-mode rustic
+                         string-inflection svelte-mode toml-mode
+                         typescript-mode use-package vala-mode
+                         verilog-mode wolfram-mode yaml-mode))
  '(rust-rustfmt-switches '("--edition" "2021"))
- '(safe-local-variable-values
-   '((compilation-search-path "/home/agrif/devel/minecraft/overviewer/src/")))
  '(scroll-bar-mode nil)
  '(tab-width 4)
  '(tool-bar-mode nil)
