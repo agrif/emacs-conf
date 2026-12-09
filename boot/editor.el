@@ -41,6 +41,9 @@
 
 ;; language server protocol support
 (use-package lsp-mode
+  :init
+  (setq lsp-modeline-code-actions-enable nil)
+  (setq lsp-modeline-diagnostics-enable nil)
   :custom
   (lsp-keymap-prefix "C-c e")
   (lsp-rust-analyzer-cargo-watch-command "clippy")
@@ -55,7 +58,15 @@
   (lsp-define-conditional-key
     lsp-command-map "ho"
     lsp-rust-analyzer-open-external-docs "open external docs"
-    '(string= (lsp-buffer-language) "rust")))
+    '(string= (lsp-buffer-language) "rust"))
+  (define-advice lsp--workspace-print (:override (workspace) short)
+    (let* ((status (lsp--workspace-status workspace)))
+      (if (eq 'initialized status)
+          "ok"
+        status))))
+
+(with-eval-after-load 'lsp-lens
+  (diminish 'lsp-lens-mode))
 (diminish 'eldoc-mode)
 
 (use-package lsp-ui
@@ -75,6 +86,7 @@
 (use-package flycheck
   :hook (prog-mode . flycheck-mode)
   :custom
+  (flycheck-mode-line-prefix "FC")
   (flycheck-disabled-checkers '(emacs-lisp-checkdoc) "Turn off documentation checks for elisp."))
 (use-package lorem-ipsum)
 (use-package string-inflection)

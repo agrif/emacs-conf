@@ -4,6 +4,14 @@
 (use-package magit
   :bind ("C-x g" . magit-status))
 
+(with-eval-after-load 'autorevert
+  (diminish 'auto-revert-mode))
+
+;; remove Git from modeline (seems redundant)
+;; https://emacs.stackexchange.com/a/10957
+(define-advice vc-git-mode-line-string (:filter-return (tstr) no-git-string)
+  (replace-regexp-in-string "Git" "" tstr))
+
 ;; a little bit of special stuff for git-link
 (defun git-link-gh-github (HOSTNAME DIRNAME FILENAME BRANCH COMMIT START END)
   (git-link-github "github.com" DIRNAME FILENAME BRANCH COMMIT START END))
